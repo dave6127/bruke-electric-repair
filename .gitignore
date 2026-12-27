@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+electric_tech.db
+electric_tech.db-wal
+electric_tech.db-shm
+static/uploads/*
+!static/uploads/.gitkeep

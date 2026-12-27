@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electric Technician</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Ethiopic', system-ui, sans-serif;
+      scroll-behavior: smooth;
+    }
+    .glass-nav {
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Navbar -->
+  <nav class="glass-nav text-white sticky top-0 z-40 border-b border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex justify-between items-center gap-3">
+      <!-- Left: Menu + Brand -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button onclick="openPublicDrawer()" aria-label="Open menu"
+          class="bg-slate-800/90 hover:bg-slate-700 text-amber-400 border border-slate-700 rounded-lg p-2 transition flex-shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <a href="#" class="font-bold text-base sm:text-lg text-amber-400 truncate tracking-tight" id="navBusinessName">Electric Tech</a>
+      </div>
+
+      <!-- Center: Desktop Links -->
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-200">
+        <a href="#services" class="hover:text-amber-400 transition" data-i18n="nav_services"></a>
+        <a href="#projects" class="hover:text-amber-400 transition" data-i18n="nav_projects"></a>
+        <a href="#order" class="hover:text-amber-400 transition" data-i18n="nav_order"></a>
+      </div>
+
+      <!-- Right: Language Switcher -->
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <select id="langSelect" onchange="setLang(this.value)"
+          class="bg-slate-800 text-slate-100 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <option value="am">አማርኛ</option>
+          <option value="en">English</option>
+          <option value="om">Oromoo</option>
+        </select>
+        <!-- Admin Link (compact, subtle, clean font) -->
+        <button onclick="openAdminModal()" title="Admin Login"
+          class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-amber-400 hover:text-amber-300 border border-amber-500/30 hover:border-amber-400/60 bg-amber-500/10 px-3 py-1.5 rounded-lg transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Public Side Menu (Slide-out Drawer) -->
+  <div id="publicDrawerBackdrop" onclick="closePublicDrawer()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] hidden z-50 transition-opacity"></div>
+  <aside id="publicDrawer"
+    class="fixed top-0 left-0 h-full w-72 max-w-[82vw] bg-slate-900 text-slate-100 z-50 -translate-x-full transition-transform duration-200 flex flex-col justify-between p-5 shadow-2xl border-r border-slate-800">
+    <div>
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div class="min-w-0">
+          <div class="font-bold text-amber-400 text-lg truncate" id="drawerBusinessName">Electric Tech</div>
+          <div class="text-xs text-slate-400 truncate mt-0.5" id="drawerPhone"></div>
+        </div>
+        <button onclick="closePublicDrawer()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mt-5 space-y-1.5 text-sm font-medium">
+        <a href="#" onclick="closePublicDrawer()" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800 transition">
+          <span>🏠</span> <span data-i18n="nav_home"></span>
+        </a>
+        <a href="#services" onclick="closePublicDrawer()" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800 transition">
+          <span>⚡</span> <span data-i18n="nav_services"></span>
+        </a>
+        <a href="#projects" onclick="closePublicDrawer()" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800 transition">
+          <span>🖼️</span> <span data-i18n="nav_projects"></span>
+        </a>
+        <a href="#order" onclick="closePublicDrawer()" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800 transition">
+          <span>📦</span> <span data-i18n="nav_order"></span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="space-y-4">
+      <button onclick="closePublicDrawer(); openAdminModal();"
+        class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400 border border-slate-700 text-xs font-semibold tracking-wide transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+        </svg>
+        Admin Login
+      </button>
+      <div class="pt-3 border-t border-slate-800 text-xs text-slate-400 space-y-1" id="drawerContact"></div>
+    </div>
+  </aside>
+
+  <!-- Hero -->
+  <header class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 text-white py-20 px-4 text-center relative overflow-hidden">
+    <div class="max-w-3xl mx-auto relative z-10">
+      <span class="inline-flex items-center gap-1.5 bg-amber-500/15 text-amber-400 border border-amber-500/25 text-xs font-semibold px-3 py-1 rounded-full mb-5">
+        ⚡ Trusted Electrical Service
+      </span>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-white leading-tight" id="heroBusinessName"></h1>
+      <p class="text-slate-300 text-base sm:text-lg mb-8 max-w-2xl mx-auto leading-relaxed" data-i18n="hero_sub"></p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="#order" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-7 py-3 rounded-xl shadow-lg shadow-amber-500/20 transition" data-i18n="btn_order_now"></a>
+        <a href="#services" class="bg-slate-800/80 hover:bg-slate-700 text-white border border-slate-700 font-semibold px-7 py-3 rounded-xl transition" data-i18n="nav_services"></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Services -->
+  <section id="services" class="max-w-6xl mx-auto px-4 py-14">
+    <div class="flex items-center justify-between mb-8">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="nav_services"></h2>
+      <div class="h-1 w-14 bg-amber-500 rounded-full"></div>
+    </div>
+    <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- Completed Projects -->
+  <section id="projects" class="bg-white py-14 border-y border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900" data-i18n="nav_projects"></h2>
+        <div class="h-1 w-14 bg-amber-500 rounded-full"></div>
+      </div>
+      <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Customer Order Form -->
+  <section id="order" class="max-w-xl mx-auto px-4 py-16">
+    <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200">
+      <h2 class="text-2xl font-bold text-slate-900 mb-1" data-i18n="nav_order"></h2>
+      <p class="text-sm text-slate-500 mb-6" data-i18n="hero_sub"></p>
+      <form id="orderForm" class="space-y-4">
+        <input required name="customer_name" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" data-i18n-placeholder="ph_name" />
+        <input required name="phone" type="tel" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" data-i18n-placeholder="ph_phone" />
+        <select required name="service_name" id="orderServiceSelect" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"></select>
+        <input name="address" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" data-i18n-placeholder="ph_address" />
+        <textarea name="note" rows="3" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" data-i18n-placeholder="ph_note"></textarea>
+        <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold py-3 rounded-xl shadow transition" data-i18n="btn_submit_order"></button>
+      </form>
+      <p id="orderMsg" class="mt-4 text-sm font-semibold text-green-700 bg-green-50 border border-green-200 rounded-lg px-3 py-2 hidden"></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 py-10 px-4 text-center text-sm border-t border-slate-800">
+    <div id="footerInfo" class="space-y-1.5"></div>
+  </footer>
+
+  <!-- Admin Modal (Dynamically sized: compact for Login, large for Dashboard) -->
+  <div id="adminModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-[2px] hidden z-50 flex items-center justify-center p-4">
+    <div id="adminModalCard" class="bg-white rounded-2xl w-full max-w-sm overflow-hidden relative shadow-2xl border border-slate-200 flex flex-col">
+      <button onclick="closeAdminModal()" aria-label="Close"
+        class="absolute top-3.5 right-3.5 z-50 text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-lg p-1 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <!-- Compact Professional Login View -->
+      <div id="adminLoginView" class="p-7 sm:p-8">
+        <div class="w-12 h-12 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center mx-auto mb-4 shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-center text-slate-900">Admin Sign In</h3>
+        <p class="text-xs text-slate-500 text-center mt-1 mb-6">Enter your credentials to manage the system</p>
+
+        <form id="loginForm" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Username</label>
+            <input required id="loginUser" autocomplete="username" placeholder="Enter username"
+              class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+            <div class="relative">
+              <input required id="loginPass" type="password" autocomplete="current-password" placeholder="Enter password"
+                class="w-full border border-slate-300 rounded-xl pl-3.5 pr-10 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+              <button type="button" onclick="togglePasswordVisibility()" aria-label="Show password"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-sm">
+                👁
+              </button>
+            </div>
+          </div>
+          <button class="w-full bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold py-2.5 rounded-xl text-sm shadow transition mt-2">
+            Sign In
+          </button>
+        </form>
+        <p id="loginErr" class="text-red-600 text-xs font-medium mt-3 text-center"></p>
+      </div>
+
+      <!-- Dashboard View with Sidebar -->
+      <div id="adminDashView" class="hidden flex-1 flex flex-col md:flex-row h-full overflow-hidden">
+        <!-- Mobile Top Bar -->
+        <div class="md:hidden bg-slate-900 text-white px-4 py-3 flex justify-between items-center pr-12">
+          <div class="font-bold text-amber-400 text-sm">Admin (<span id="adminUserLabelMobile"></span>)</div>
+          <button onclick="toggleAdminSidebar()" class="bg-slate-800 px-3 py-1 rounded-lg text-xs border border-slate-700">
+            ☰ Menu
+          </button>
+        </div>
+
+        <!-- Side Menu -->
+        <aside id="adminSidebar" class="hidden md:flex flex-col w-full md:w-60 bg-slate-900 text-slate-200 flex-shrink-0 p-4 justify-between overflow-y-auto">
+          <div>
+            <div class="hidden md:block mb-6 pb-4 border-b border-slate-800">
+              <div class="text-base font-bold text-amber-400">Admin Panel</div>
+              <div class="text-xs text-slate-400 mt-1">Signed in: <span id="adminUserLabel" class="text-white font-semibold"></span></div>
+            </div>
+
+            <nav class="space-y-1.5 text-sm">
+              <button onclick="showTab('orders')" data-tab="orders" class="side-link w-full text-left px-3 py-2.5 rounded-lg bg-amber-500 text-slate-950 font-semibold flex items-center gap-2">
+                <span>📦</span> ትዕዛዞች (Orders)
+              </button>
+              <button onclick="showTab('services')" data-tab="services" class="side-link w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 flex items-center gap-2">
+                <span>⚡</span> አገልግሎቶች (Services)
+              </button>
+              <button onclick="showTab('projects')" data-tab="projects" class="side-link w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 flex items-center gap-2">
+                <span>🖼️</span> ፕሮጀክቶች (Projects)
+              </button>
+              <button onclick="showTab('settings')" data-tab="settings" class="side-link w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 flex items-center gap-2">
+                <span>⚙️</span> የድርጅት መረጃ (Settings)
+              </button>
+              <button onclick="showTab('account')" data-tab="account" class="side-link w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 flex items-center gap-2">
+                <span>🔐</span> Password መቀያሪያ
+              </button>
+            </nav>
+          </div>
+
+          <button onclick="logout()" class="mt-6 w-full bg-red-600/90 hover:bg-red-600 text-white py-2 rounded-lg text-sm font-semibold transition">
+            Logout (ውጣ)
+          </button>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 p-5 md:p-6 overflow-y-auto bg-slate-50">
+          <!-- Orders Tab -->
+          <div id="tab-orders" class="tab-panel space-y-3"></div>
+
+          <!-- Services Tab -->
+          <div id="tab-services" class="tab-panel hidden space-y-4">
+            <h4 class="text-lg font-bold">አገልግሎቶች (Services)</h4>
+            <form id="serviceForm" class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-3">
+              <input type="hidden" name="id" id="srvId">
+              <input required name="title_am" id="srvTitleAm" placeholder="ስም (አማርኛ)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              <input required name="title_en" id="srvTitleEn" placeholder="Title (English)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              <input required name="title_om" id="srvTitleOm" placeholder="Maqaa (Oromoo)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              <input type="file" name="image" accept="image/*" class="border border-slate-300 rounded-lg px-2 py-1.5 text-sm bg-white">
+              <input name="desc_am" id="srvDescAm" placeholder="መግለጫ (አማርኛ)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              <input name="desc_en" id="srvDescEn" placeholder="Description (English)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              <input name="desc_om" id="srvDescOm" placeholder="Ibsa (Oromoo)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm md:col-span-2">
+              <div class="md:col-span-2 flex gap-2">
+                <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-4 py-2 rounded-lg text-sm">Save Service</button>
+                <button type="button" onclick="resetServiceForm()" class="bg-slate-200 hover:bg-slate-300 px-4 py-2 rounded-lg text-sm">Cancel</button>
+              </div>
+            </form>
+            <div id="adminServicesList" class="space-y-2"></div>
+          </div>
+
+          <!-- Projects Tab -->
+          <div id="tab-projects" class="tab-panel hidden space-y-4">
+            <h4 class="text-lg font-bold">የሰራናቸው ስራዎች (Projects)</h4>
+            <form id="projectForm" class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-3">
+              <input type="hidden" name="id" id="prjId">
+              <input required name="title_am" id="prjTitleAm" placeholder="ርዕስ (አማርኛ)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              <input required name="title_en" id="prjTitleEn" placeholder="Title (English)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              <input required name="title_om" id="prjTitleOm" placeholder="Mata-duree (Oromoo)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              <input type="file" name="image" accept="image/*" class="border border-slate-300 rounded-lg px-2 py-1.5 text-sm bg-white">
+              <input name="desc_am" id="prjDescAm" placeholder="መግለጫ (አማርኛ)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              <input name="desc_en" id="prjDescEn" placeholder="Description (English)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              <input name="desc_om" id="prjDescOm" placeholder="Ibsa (Oromoo)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm md:col-span-2">
+              <div class="md:col-span-2 flex gap-2">
+                <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-4 py-2 rounded-lg text-sm">Save Project</button>
+                <button type="button" onclick="resetProjectForm()" class="bg-slate-200 hover:bg-slate-300 px-4 py-2 rounded-lg text-sm">Cancel</button>
+              </div>
+            </form>
+            <div id="adminProjectsList" class="space-y-2"></div>
+          </div>
+
+          <!-- Settings Tab -->
+          <div id="tab-settings" class="tab-panel hidden">
+            <h4 class="text-lg font-bold mb-4">የድርጅት መረጃ (Settings)</h4>
+            <form id="settingsForm" class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3 max-w-md">
+              <input id="setBizName" placeholder="Business Name" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              <input id="setPhone" placeholder="Phone" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              <input id="setAddress" placeholder="Address" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              <input id="setEmail" placeholder="Email" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              <button class="bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold px-4 py-2.5 rounded-lg w-full text-sm">Save Settings</button>
+            </form>
+          </div>
+
+          <!-- Account Tab -->
+          <div id="tab-account" class="tab-panel hidden">
+            <h4 class="text-lg font-bold mb-4">Admin Username & Password መቀያሪያ</h4>
+            <form id="accountForm" class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3 max-w-md">
+              <input required type="password" id="currPass" placeholder="Current Password" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              <input required id="newUser" placeholder="New Username" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              <input type="password" id="newPass" placeholder="New Password (leave blank to keep)" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              <button class="bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold px-4 py-2.5 rounded-lg w-full text-sm">Update Login Info</button>
+            </form>
+            <p id="accountMsg" class="text-sm mt-2 font-semibold"></p>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const i18n = {
+      am: {
+        nav_home: "መነሻ",
+        nav_services: "አገልግሎቶች",
+        nav_projects: "የሰራናቸው ስራዎች",
+        nav_order: "አገልግሎት ይዘዙ",
+        hero_sub: "ጥራት ያለው፣ አስተማማኝ እና ፈጣን የኤሌክትሪክ ስራና ጥገና አገልግሎት",
+        btn_order_now: "አሁን ይዘዙ",
+        ph_name: "ሙሉ ስም",
+        ph_phone: "ስልክ ቁጥር",
+        ph_address: "አድራሻ",
+        ph_note: "ተጨማሪ ማብራሪያ",
+        btn_submit_order: "ትዕዛዝ ላክ",
+        order_sent: "ትዕዛዝዎ በተሳካ ሁኔታ ተልኳል!"
+      },
+      en: {
+        nav_home: "Home",
+        nav_services: "Services",
+        nav_projects: "Completed Projects",
+        nav_order: "Order Service",
+        hero_sub: "Safe, fast, and professional electrical installation & repair",
+        btn_order_now: "Order Now",
+        ph_name: "Full Name",
+        ph_phone: "Phone Number",
+        ph_address: "Address",
+        ph_note: "Additional details",
+        btn_submit_order: "Submit Order",
+        order_sent: "Your order has been submitted successfully!"
+      },
+      om: {
+        nav_home: "Mana",
+        nav_services: "Tajaajiloota",
+        nav_projects: "Hojiiwwan Xumuraman",
+        nav_order: "Tajaajila Ajajaa",
+        hero_sub: "Tajaajila hojii fi suphaa eeleetirikii qulqullinaa fi saffisaa",
+        btn_order_now: "Amma Ajajaa",
+        ph_name: "Maqaa Guutuu",
+        ph_phone: "Lakkoofsa Bilbilaa",
+        ph_address: "Teessoo",
+        ph_note: "Ibsa dabalataa",
+        btn_submit_order: "Ajaja Ergi",
+        order_sent: "Ajajni keessan milkaa'inaan ergameera!"
+      }
+    };
+
+    let lang = localStorage.getItem("lang") || "am";
+    let appData = { settings: {}, services: [], projects: [], is_admin: false };
+
+    function openPublicDrawer() {
+      document.getElementById("publicDrawerBackdrop").classList.remove("hidden");
+      document.getElementById("publicDrawer").classList.remove("-translate-x-full");
+    }
+
+    function closePublicDrawer() {
+      document.getElementById("publicDrawer").classList.add("-translate-x-full");
+      document.getElementById("publicDrawerBackdrop").classList.add("hidden");
+    }
+
+    function toggleAdminSidebar() {
+      document.getElementById("adminSidebar").classList.toggle("hidden");
+    }
+
+    function togglePasswordVisibility() {
+      const inp = document.getElementById("loginPass");
+      inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    function setLang(l) {
+      lang = l;
+      localStorage.setItem("lang", l);
+      document.getElementById("langSelect").value = l;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        el.textContent = i18n[l][el.dataset.i18n] || "";
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        el.placeholder = i18n[l][el.dataset.i18nPlaceholder] || "";
+      });
+      renderPublic();
+    }
+
+    async function loadData() {
+      const res = await fetch("/api/data");
+      appData = await res.json();
+      setLang(lang);
+      if (appData.is_admin) {
+        renderAdmin();
+      }
+    }
+
+    function cardImageHTML(src, heightClass = "h-48") {
+      if (src) {
+        return `<img src="${src}" class="w-full ${heightClass} object-cover">`;
+      }
+      return `
+        <div class="w-full ${heightClass} bg-gradient-to-br from-slate-100 to-slate-200 flex flex-col items-center justify-center text-slate-400">
+          <svg class="w-10 h-10 mb-1 text-slate-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
+          </svg>
+          <span class="text-xs font-medium">No Image</span>
+        </div>`;
+    }
+
+    function renderPublic() {
+      const s = appData.settings;
+      document.getElementById("navBusinessName").textContent = s.business_name || "Electric Tech";
+      document.getElementById("heroBusinessName").textContent = s.business_name || "Electric Tech";
+      document.getElementById("drawerBusinessName").textContent = s.business_name || "Electric Tech";
+      document.getElementById("drawerPhone").textContent = s.phone || "";
+      document.getElementById("drawerContact").innerHTML = `
+        <div>${s.address || ""}</div>
+        <div>${s.email || ""}</div>
+      `;
+      document.getElementById("footerInfo").innerHTML = `
+        <div class="font-bold text-white text-base">${s.business_name || ""}</div>
+        <div>${s.phone || ""} ${s.email ? `| ${s.email}` : ""}</div>
+        <div>${s.address || ""}</div>
+      `;
+
+      const srvGrid = document.getElementById("servicesGrid");
+      const orderSel = document.getElementById("orderServiceSelect");
+      srvGrid.innerHTML = "";
+      orderSel.innerHTML = "";
+
+      appData.services.forEach(item => {
+        const title = item[`title_${lang}`] || item.title_am;
+        const desc = item[`desc_${lang}`] || item.desc_am;
+        orderSel.innerHTML += `<option value="${title}">${title}</option>`;
+        srvGrid.innerHTML += `
+          <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition border border-slate-200 overflow-hidden">
+            ${cardImageHTML(item.image, "h-44")}
+            <div class="p-5">
+              <h3 class="font-bold text-lg text-slate-900 mb-1.5">${title}</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">${desc}</p>
+            </div>
+          </div>`;
+      });
+
+      const prjGrid = document.getElementById("projectsGrid");
+      prjGrid.innerHTML = "";
+      appData.projects.forEach(item => {
+        const title = item[`title_${lang}`] || item.title_am;
+        const desc = item[`desc_${lang}`] || item.desc_am;
+        prjGrid.innerHTML += `
+          <div class="bg-slate-50 rounded-2xl shadow-sm hover:shadow-md transition border border-slate-200 overflow-hidden">
+            ${cardImageHTML(item.image, "h-48")}
+            <div class="p-5">
+              <h3 class="font-bold text-lg text-slate-900 mb-1.5">${title}</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">${desc}</p>
+            </div>
+          </div>`;
+      });
+    }
+
+    document.getElementById("orderForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const body = Object.fromEntries(new FormData(e.target));
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      if (res.ok) {
+        const msg = document.getElementById("orderMsg");
+        msg.textContent = i18n[lang].order_sent;
+        msg.classList.remove("hidden");
+        e.target.reset();
+      }
+    };
+
+    function openAdminModal() {
+      document.getElementById("adminModal").classList.remove("hidden");
+      const card = document.getElementById("adminModalCard");
+      if (appData.is_admin) {
+        card.className = "bg-white rounded-2xl max-w-5xl w-full h-[90vh] flex flex-col overflow-hidden relative shadow-2xl border border-slate-200";
+        document.getElementById("adminLoginView").classList.add("hidden");
+        document.getElementById("adminDashView").classList.remove("hidden");
+        renderAdmin();
+      } else {
+        card.className = "bg-white rounded-2xl w-full max-w-sm overflow-hidden relative shadow-2xl border border-slate-200 flex flex-col";
+        document.getElementById("adminLoginView").classList.remove("hidden");
+        document.getElementById("adminDashView").classList.add("hidden");
+      }
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.add("hidden");
+    }
+
+    function showTab(name) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById(`tab-${name}`).classList.remove("hidden");
+
+      document.querySelectorAll(".side-link").forEach(btn => {
+        if (btn.dataset.tab === name) {
+          btn.className = "side-link w-full text-left px-3 py-2.5 rounded-lg bg-amber-500 text-slate-950 font-semibold flex items-center gap-2";
+        } else {
+          btn.className = "side-link w-full text-left px-3 py-2.5 rounded-lg hover:bg-slate-800 flex items-center gap-2";
+        }
+      });
+
+      if (window.innerWidth < 768) {
+        document.getElementById("adminSidebar").classList.add("hidden");
+      }
+    }
+
+    document.getElementById("loginForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: document.getElementById("loginUser").value,
+          password: document.getElementById("loginPass").value
+        })
+      });
+      if (res.ok) {
+        document.getElementById("loginErr").textContent = "";
+        document.getElementById("loginForm").reset();
+        await loadData();
+        openAdminModal();
+      } else {
+        document.getElementById("loginErr").textContent = "Invalid username or password";
+      }
+    };
+
+    async function logout() {
+      await fetch("/api/admin/logout", { method: "POST" });
+      await loadData();
+      closeAdminModal();
+    }
+
+    async function renderAdmin() {
+      document.getElementById("adminUserLabel").textContent = appData.admin_username;
+      document.getElementById("adminUserLabelMobile").textContent = appData.admin_username;
+      document.getElementById("newUser").value = appData.admin_username;
+      document.getElementById("setBizName").value = appData.settings.business_name || "";
+      document.getElementById("setPhone").value = appData.settings.phone || "";
+      document.getElementById("setAddress").value = appData.settings.address || "";
+      document.getElementById("setEmail").value = appData.settings.email || "";
+
+      const ordRes = await fetch("/api/admin/orders");
+      const orders = ordRes.ok ? await ordRes.json() : [];
+      document.getElementById("tab-orders").innerHTML = orders.length ? orders.map(o => `
+        <div class="bg-white border border-slate-200 rounded-xl p-3.5 flex flex-wrap justify-between items-center gap-2 text-sm shadow-sm">
+          <div>
+            <strong>${o.customer_name}</strong> (${o.phone}) - <span class="text-amber-700 font-semibold">${o.service_name}</span>
+            <div class="text-slate-500 text-xs mt-0.5">${o.address} | ${o.note} | ${o.created_at}</div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="setOrderStatus(${o.id}, 'Completed')" class="bg-green-600 hover:bg-green-700 text-white px-2.5 py-1 rounded-lg text-xs">${o.status}</button>
+            <button onclick="deleteItem('orders', ${o.id})" class="bg-red-500 hover:bg-red-600 text-white px-2.5 py-1 rounded-lg text-xs">Delete</button>
+          </div>
+        </div>`).join("") : `<p class="text-slate-500 text-sm">No orders yet.</p>`;
+
+      document.getElementById("adminServicesList").innerHTML = appData.services.map(s => `
+        <div class="bg-white border border-slate-200 rounded-xl p-2.5 flex justify-between items-center text-sm shadow-sm">
+          <div class="flex items-center gap-2.5">
+            ${s.image ? `<img src="${s.image}" class="w-10 h-10 object-cover rounded-lg">` : ""}
+            <span><strong>${s.title_am}</strong> / ${s.title_en}</span>
+          </div>
+          <div class="flex gap-2">
+            <button onclick='editService(${JSON.stringify(s)})' class="bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1 rounded-lg text-xs">Edit</button>
+            <button onclick="deleteItem('services', ${s.id})" class="bg-red-500 hover:bg-red-600 text-white px-2.5 py-1 rounded-lg text-xs">Delete</button>
+          </div>
+        </div>`).join("");
+
+      document.getElementById("adminProjectsList").innerHTML = appData.projects.map(p => `
+        <div class="bg-white border border-slate-200 rounded-xl p-2.5 flex justify-between items-center text-sm shadow-sm">
+          <div class="flex items-center gap-2.5">
+            ${p.image ? `<img src="${p.image}" class="w-10 h-10 object-cover rounded-lg">` : ""}
+            <span><strong>${p.title_am}</strong> / ${p.title_en}</span>
+          </div>
+          <div class="flex gap-2">
+            <button onclick='editProject(${JSON.stringify(p)})' class="bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1 rounded-lg text-xs">Edit</button>
+            <button onclick="deleteItem('projects', ${p.id})" class="bg-red-500 hover:bg-red-600 text-white px-2.5 py-1 rounded-lg text-xs">Delete</button>
+          </div>
+        </div>`).join("");
+    }
+
+    function editService(s) {
+      document.getElementById("srvId").value = s.id;
+      document.getElementById("srvTitleAm").value = s.title_am;
+      document.getElementById("srvTitleEn").value = s.title_en;
+      document.getElementById("srvTitleOm").value = s.title_om;
+      document.getElementById("srvDescAm").value = s.desc_am;
+      document.getElementById("srvDescEn").value = s.desc_en;
+      document.getElementById("srvDescOm").value = s.desc_om;
+    }
+    function resetServiceForm() { document.getElementById("serviceForm").reset(); document.getElementById("srvId").value = ""; }
+
+    document.getElementById("serviceForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("srvId").value;
+      const fd = new FormData(e.target);
+      await fetch(id ? `/api/admin/services/${id}` : "/api/admin/services", { method: id ? "PUT" : "POST", body: fd });
+      resetServiceForm();
+      await loadData();
+    };
+
+    function editProject(p) {
+      document.getElementById("prjId").value = p.id;
+      document.getElementById("prjTitleAm").value = p.title_am;
+      document.getElementById("prjTitleEn").value = p.title_en;
+      document.getElementById("prjTitleOm").value = p.title_om;
+      document.getElementById("prjDescAm").value = p.desc_am;
+      document.getElementById("prjDescEn").value = p.desc_en;
+      document.getElementById("prjDescOm").value = p.desc_om;
+    }
+    function resetProjectForm() { document.getElementById("projectForm").reset(); document.getElementById("prjId").value = ""; }
+
+    document.getElementById("projectForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("prjId").value;
+      const fd = new FormData(e.target);
+      await fetch(id ? `/api/admin/projects/${id}` : "/api/admin/projects", { method: id ? "PUT" : "POST", body: fd });
+      resetProjectForm();
+      await loadData();
+    };
+
+    async function deleteItem(type, id) {
+      if (!confirm("Delete?")) return;
+      await fetch(`/api/admin/${type}/${id}`, { method: "DELETE" });
+      await loadData();
+    }
+
+    async function setOrderStatus(id, status) {
+      await fetch(`/api/admin/orders/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status })
+      });
+      await renderAdmin();
+    }
+
+    document.getElementById("settingsForm").onsubmit = async (e) => {
+      e.preventDefault();
+      await fetch("/api/admin/settings", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          business_name: document.getElementById("setBizName").value,
+          phone: document.getElementById("setPhone").value,
+          address: document.getElementById("setAddress").value,
+          email: document.getElementById("setEmail").value
+        })
+      });
+      await loadData();
+      alert("Settings saved!");
+    };
+
+    document.getElementById("accountForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const res = await fetch("/api/admin/change-credentials", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          current_password: document.getElementById("currPass").value,
+          new_username: document.getElementById("newUser").value,
+          new_password: document.getElementById("newPass").value
+        })
+      });
+      const data = await res.json();
+      const msg = document.getElementById("accountMsg");
+      if (res.ok) {
+        msg.className = "text-sm mt-2 font-semibold text-green-600";
+        msg.textContent = "Updated successfully!";
+        document.getElementById("currPass").value = "";
+        document.getElementById("newPass").value = "";
+        await loadData();
+      } else {
+        msg.className = "text-sm mt-2 font-semibold text-red-600";
+        msg.textContent = data.error || "Update failed";
+      }
+    };
+
+    loadData();
+  </script>
+</body>
+</html>
